@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Until We Remember - Prototype</title>
+  <style>
+    :root {
+      --stage: #14101a;
+      --curtain: #7a1f2b;
+      --brass: #c9a24b;
+      --chalk: #efe6d2;
+      --muted: #a89f8f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--stage);
+      color: var(--chalk);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 12px 32px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--brass);
+    }
+    .frame {
+      width: min(100%, 960px);
+      border: 3px solid var(--brass);
+      border-radius: 4px;
+      box-shadow: 0 0 0 6px var(--curtain);
+      background: #000;
+    }
+    canvas { display: block; width: 100%; height: auto; }
+    .help {
+      width: min(100%, 960px);
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 4px 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .help b { color: var(--chalk); font-weight: 600; }
+    .note { width: min(100%, 960px); margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Until We Remember</h1>
+
+  <div class="frame">
+    <canvas id="game" width="960" height="540" aria-label="Area permainan"></canvas>
+  </div>
+
+  <div class="help">
+    <div><b>A / D</b> atau panah: jalan</div>
+    <div><b>Spasi</b>: lompat</div>
+    <div><b>Shift</b>: dash</div>
+    <div><b>J, K, L</b>: skill 1, 2, 3</div>
+    <div><b>I</b>: ultimate</div>
+    <div><b>Q</b>: skill khusus (dihitung server)</div>
+    <div><b>1, 2, 3</b>: ganti karakter</div>
+    <div><b>F</b>: panggil Clown (gacha)</div>
+    <div><b>H</b>: uji coba, karakter aktif kena 20 damage</div>
+    <div><b>Esc</b>: mulai ulang sesi</div>
+  </div>
+  <p class="note">Kalau gambar karakter belum ada, kotak berwarna dipakai sebagai pengganti. Game tetap bisa dicoba.</p>
+
+  <script src="/static/game.js"></script>
+</body>
+</html>
